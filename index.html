@@ -42,10 +42,20 @@
       <p>Des volumes imprimés couche par couche, pensés pour diffuser une lumière douce.
         Chaque pièce sort de notre atelier, assemblée et contrôlée à la main.</p>
       <ul class="filters" role="list">
-        <li><a href="#collection" class="is-active">Tout voir</a></li>
-        <li><a href="#collection">Nouveautés</a></li>
-        <li><a href="#collection">Coloris</a></li>
+        <li><button type="button" class="is-active" data-filter="all" aria-pressed="true">Tout voir</button></li>
+        <li><button type="button" data-filter="new" aria-pressed="false">Nouveautés</button></li>
+        <li><button type="button" data-filter="color" aria-pressed="false" aria-expanded="false" aria-controls="color-filters">Coloris</button></li>
       </ul>
+      <ul class="color-filters" id="color-filters" role="list" hidden>
+        <li><button type="button" data-color="turquoise" style="--c:#45c9c1">Turquoise</button></li>
+        <li><button type="button" data-color="orange" style="--c:#f39a2b">Ambre et corail</button></li>
+        <li><button type="button" data-color="rose" style="--c:#f2a19a">Rose</button></li>
+        <li><button type="button" data-color="rouge" style="--c:#e3231f">Rouge</button></li>
+        <li><button type="button" data-color="violet" style="--c:#b04fe0">Violet</button></li>
+        <li><button type="button" data-color="vert" style="--c:#2fd45a">Vert</button></li>
+        <li><button type="button" data-color="neutre" style="--c:#8e9399">Gris et sable</button></li>
+      </ul>
+      <p class="filter-empty" hidden>Aucune lampe dans ce coloris pour le moment.</p>
     </section>
 
     <section class="grid grid-4" aria-label="Lampes à poser">
@@ -913,6 +923,51 @@
     document.querySelectorAll('.nav-main a').forEach(a => a.addEventListener('click', () => {
       document.body.classList.remove('nav-open'); t.setAttribute('aria-expanded', false);
     }));
+    // Filtres de la collection
+    (() => {
+      const families = { turquoise: ['turquoise'], orange: ['ambre', 'corail'], rose: ['rose'],
+        rouge: ['rouge'], violet: ['violet'], vert: ['vert'], neutre: ['gris', 'sable'] };
+      const cards = [...document.querySelectorAll('.grid .card')];
+      cards.forEach(card => {
+        const names = [...card.querySelectorAll('.swatch')].map(s => (s.title || '').toLowerCase()).join(' ');
+        card.dataset.colors = Object.keys(families).filter(f => families[f].some(k => names.includes(k))).join(' ');
+        card.dataset.isNew = card.querySelector('.badge') ? '1' : '';
+      });
+      const mainBtns = [...document.querySelectorAll('.filters button')];
+      const colorRow = document.getElementById('color-filters');
+      const colorBtns = [...colorRow.querySelectorAll('button')];
+      const empty = document.querySelector('.filter-empty');
+      const press = (btns, active) => btns.forEach(b => {
+        b.classList.toggle('is-active', b === active); b.setAttribute('aria-pressed', b === active);
+      });
+      const apply = test => {
+        cards.forEach(c => { c.hidden = !test(c); });
+        let any = false;
+        document.querySelectorAll('.grid').forEach(g => {
+          const visible = [...g.querySelectorAll('.card')].some(c => !c.hidden);
+          any = any || visible;
+          g.hidden = !visible;
+          const head = g.previousElementSibling;
+          if (head && head.classList.contains('intro-sub')) head.hidden = !visible;
+        });
+        empty.hidden = any;
+      };
+      mainBtns.forEach(b => b.addEventListener('click', () => {
+        press(mainBtns, b);
+        const f = b.dataset.filter;
+        const colorBtn = mainBtns.find(x => x.dataset.filter === 'color');
+        colorRow.hidden = f !== 'color';
+        colorBtn.setAttribute('aria-expanded', f === 'color');
+        press(colorBtns, null);
+        if (f === 'new') apply(c => c.dataset.isNew);
+        else apply(() => true);
+      }));
+      colorBtns.forEach(b => b.addEventListener('click', () => {
+        const on = !b.classList.contains('is-active');
+        press(colorBtns, on ? b : null);
+        apply(c => !on || c.dataset.colors.split(' ').includes(b.dataset.color));
+      }));
+    })();
   </script>
 </body>
 </html>
