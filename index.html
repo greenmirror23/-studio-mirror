@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261219">
 </head>
 <body>
 
@@ -42,18 +42,18 @@
       <p>Des volumes imprimés couche par couche, pensés pour diffuser une lumière douce.
         Chaque pièce sort de notre atelier, assemblée et contrôlée à la main.</p>
       <ul class="filters" role="list">
-        <li><button type="button" class="is-active" data-filter="all" aria-pressed="true">Tout voir</button></li>
-        <li><button type="button" data-filter="new" aria-pressed="false">Nouveautés</button></li>
-        <li><button type="button" data-filter="color" aria-pressed="false" aria-expanded="false" aria-controls="color-filters">Coloris</button></li>
+        <li><a href="#collection" class="is-active" data-filter="all" role="button" aria-pressed="true">Tout voir</a></li>
+        <li><a href="#collection" data-filter="new" role="button" aria-pressed="false">Nouveautés</a></li>
+        <li><a href="#collection" data-filter="color" role="button" aria-pressed="false" aria-expanded="false" aria-controls="color-filters">Coloris</a></li>
       </ul>
       <ul class="color-filters" id="color-filters" role="list" hidden>
-        <li><button type="button" data-color="turquoise" style="--c:#45c9c1">Turquoise</button></li>
-        <li><button type="button" data-color="orange" style="--c:#f39a2b">Ambre et corail</button></li>
-        <li><button type="button" data-color="rose" style="--c:#f2a19a">Rose</button></li>
-        <li><button type="button" data-color="rouge" style="--c:#e3231f">Rouge</button></li>
-        <li><button type="button" data-color="violet" style="--c:#b04fe0">Violet</button></li>
-        <li><button type="button" data-color="vert" style="--c:#2fd45a">Vert</button></li>
-        <li><button type="button" data-color="neutre" style="--c:#8e9399">Gris et sable</button></li>
+        <li><a href="#collection" data-color="turquoise" role="button" aria-pressed="false" style="--c:#45c9c1">Turquoise</a></li>
+        <li><a href="#collection" data-color="orange" role="button" aria-pressed="false" style="--c:#f39a2b">Ambre et corail</a></li>
+        <li><a href="#collection" data-color="rose" role="button" aria-pressed="false" style="--c:#f2a19a">Rose</a></li>
+        <li><a href="#collection" data-color="rouge" role="button" aria-pressed="false" style="--c:#e3231f">Rouge</a></li>
+        <li><a href="#collection" data-color="violet" role="button" aria-pressed="false" style="--c:#b04fe0">Violet</a></li>
+        <li><a href="#collection" data-color="vert" role="button" aria-pressed="false" style="--c:#2fd45a">Vert</a></li>
+        <li><a href="#collection" data-color="neutre" role="button" aria-pressed="false" style="--c:#8e9399">Gris et sable</a></li>
       </ul>
       <p class="filter-empty" hidden>Aucune lampe dans ce coloris pour le moment.</p>
     </section>
@@ -933,9 +933,9 @@
         card.dataset.colors = Object.keys(families).filter(f => families[f].some(k => names.includes(k))).join(' ');
         card.dataset.isNew = card.querySelector('.badge') ? '1' : '';
       });
-      const mainBtns = [...document.querySelectorAll('.filters button')];
+      const mainBtns = [...document.querySelectorAll('.filters a')];
       const colorRow = document.getElementById('color-filters');
-      const colorBtns = [...colorRow.querySelectorAll('button')];
+      const colorBtns = [...colorRow.querySelectorAll('a')];
       const empty = document.querySelector('.filter-empty');
       const press = (btns, active) => btns.forEach(b => {
         b.classList.toggle('is-active', b === active); b.setAttribute('aria-pressed', b === active);
@@ -952,7 +952,8 @@
         });
         empty.hidden = any;
       };
-      mainBtns.forEach(b => b.addEventListener('click', () => {
+      mainBtns.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
         press(mainBtns, b);
         const f = b.dataset.filter;
         const colorBtn = mainBtns.find(x => x.dataset.filter === 'color');
@@ -962,7 +963,8 @@
         if (f === 'new') apply(c => c.dataset.isNew);
         else apply(() => true);
       }));
-      colorBtns.forEach(b => b.addEventListener('click', () => {
+      colorBtns.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
         const on = !b.classList.contains('is-active');
         press(colorBtns, on ? b : null);
         apply(c => !on || c.dataset.colors.split(' ').includes(b.dataset.color));
