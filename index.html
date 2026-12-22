@@ -37,6 +37,14 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet button{cursor:pointer;border:none;background:white;color:inherit;padding:0}
 #ocean-sheet .dismiss{position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
 #ocean-sheet .photo{width:100%;height:min(53dvh,490px);object-fit:contain;display:block}
+#ocean-sheet .order{order:2;margin-top:18px}
+#ocean-sheet .order dl{margin:0 0 18px;font:400 14px/1.35 Jost,sans-serif}
+#ocean-sheet .order dl div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eaeaea}
+#ocean-sheet .order dt{color:#606060}
+#ocean-sheet .order dd{margin:0;text-align:right}
+#ocean-sheet .order a{display:block;text-align:center;padding:14px 6px;background:#151515;color:white;border-radius:12px;font:400 17px Jost,sans-serif;text-decoration:none}
+#ocean-sheet .order a:hover{background:#333}
+@media(min-width:681px){#ocean-sheet .inside>div:first-of-type{position:sticky;top:10px;align-self:start}#ocean-sheet .copy{padding-bottom:0}}
 #ocean-sheet .stage{position:relative;container-type:inline-size;--rise:min(15cqw,5.9625dvh,55.125px)}
 #ocean-sheet .stage .finish{position:absolute;inset:0;pointer-events:none;display:none}
 #ocean-sheet .stage[data-tone] .finish{display:block;clip-path:inset(calc(50% - var(--rise)) 0 0);filter:url(#ocean-gold)}
@@ -1237,6 +1245,17 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <button aria-pressed="false" style="--tone:linear-gradient(120deg,#a47629,#ffe4a3,#ba8a39)">Or</button>
         <button aria-pressed="false" style="--tone:linear-gradient(120deg,#eee,#fff,#f3f3f3)">Blanc</button>
       </div>
+      <div class="order">
+        <dl>
+          <div><dt>Type</dt><dd>Lampe à poser</dd></div>
+          <div><dt>Abat-jour</dt><dd>Impression 3D · Turquoise</dd></div>
+          <div><dt>Pied</dt><dd data-base>Argent</dd></div>
+          <div><dt>Douille</dt><dd>E14</dd></div>
+          <div><dt>Fabrication</dt><dd>À la commande</dd></div>
+          <div><dt>Expédition</dt><dd>Sous 3 jours</dd></div>
+        </dl>
+        <a href="https://buy.stripe.com/eVq3cufUP6jE2yu1vE7g40u?client_reference_id=ocean_argent" target="_blank" rel="noopener" aria-label="Acheter Océan — 69 € sur Stripe (nouvel onglet)">Acheter — 69 €</a>
+      </div>
     </div>
   </div>
 </dialog>
@@ -1255,6 +1274,11 @@ html:has(#ocean-sheet[open]){overflow:hidden}
   let tone = 'Argent';
   bases.forEach(button => button.onclick = () => {
     tone = button.textContent;
+    sheet.querySelector('[data-base]').textContent = tone;
+    const buy = sheet.querySelector('.order a');
+    const url = new URL(buy.href);
+    url.searchParams.set('client_reference_id', 'ocean_' + tone.toLowerCase());
+    buy.href = url.href;
     bases.forEach(other => other.setAttribute('aria-pressed',String(other===button)));
     views.firstElementChild.click();
     if (matchMedia('(max-width:680px)').matches) sheet.scrollTop = 0;
