@@ -40,7 +40,10 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet::backdrop{background:#10222455;backdrop-filter:blur(5px)}
 #ocean-sheet .inside{display:grid;grid-template-columns:55% 45%;align-items:center;padding:56px 5% 32px}
 #ocean-sheet button{cursor:pointer;border:none;background:white;color:inherit;padding:0}
-#ocean-sheet .dismiss{position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
+#ocean-sheet:focus{outline:none}
+#ocean-sheet .dismiss:focus{outline:none;box-shadow:none}
+#ocean-sheet .dismiss:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+#ocean-sheet .dismiss{display:grid;place-items:center;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
 #ocean-sheet .photo{width:100%;height:min(53dvh,490px);object-fit:contain;display:block}
 #ocean-sheet .order{order:2;margin-top:18px}
 #ocean-sheet .order dl{margin:0 0 18px;font:400 14px/1.35 Jost,sans-serif}
@@ -1220,9 +1223,9 @@ html:has(#ocean-sheet[open]){overflow:hidden}
       }));
     })();
   </script>
-<dialog id="ocean-sheet" aria-labelledby="ocean-title">
+<dialog autofocus id="ocean-sheet" aria-labelledby="ocean-title">
   <div class="inside">
-    <button class="dismiss" aria-label="Fermer" autofocus>×</button>
+    <button class="dismiss" type="button" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <div>
       <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <filter id="ocean-gold" color-interpolation-filters="sRGB">
