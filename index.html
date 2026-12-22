@@ -28,6 +28,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261219c">
+<style>
+html:has(#ocean-sheet[open]){overflow:hidden}
+.card:has([href="#ocean"]) .card-info{cursor:pointer}
+#ocean-sheet{padding:0;border:0;margin:auto;background:white;color:#171717;width:min(90vw,940px);max-height:90dvh;border-radius:min(13vw,150px) min(13vw,150px) 20px 20px;box-shadow:0 20px 80px #00191924;overscroll-behavior:contain;overflow:auto}
+#ocean-sheet::backdrop{background:#10222455;backdrop-filter:blur(5px)}
+#ocean-sheet .inside{display:grid;grid-template-columns:55% 45%;align-items:center;padding:56px 5% 32px}
+#ocean-sheet button{cursor:pointer;border:none;background:white;color:inherit;padding:0}
+#ocean-sheet .dismiss{position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
+#ocean-sheet .photo{width:100%;height:min(53dvh,490px);object-fit:contain;display:block}
+#ocean-sheet .views{display:flex;justify-content:center;gap:12px;margin-top:14px}
+#ocean-sheet .views img{width:52px;height:64px;object-fit:cover;border-radius:10px;display:block}
+#ocean-sheet [aria-pressed=true]{outline:1px solid;border-radius:10px;outline-offset:3px}
+#ocean-sheet .copy{padding:28px 8%;font:300 18px/1.5 Jost,sans-serif}
+#ocean-sheet h2{font:400 clamp(38px,5vw,68px)/1.15 Jost,sans-serif;margin:10px 0}
+#ocean-sheet small{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+#ocean-sheet p{margin:18px 0}
+#ocean-sheet i{display:inline-block;width:16px;height:16px;background:#45c9c1;border-radius:50%;margin-right:9px}
+@media(max-width:680px){
+ #ocean-sheet .inside{display:block;padding:54px 6% 10px}
+ #ocean-sheet .photo{height:36dvh}
+ #ocean-sheet .dismiss{top:12px;right:6%}
+ #ocean-sheet .copy{padding:22px 4% 4px;font-size:16px}
+ #ocean-sheet p{margin:10px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #ocean-sheet[open]{animation:appearOcean .32s ease-out}
+ @keyframes appearOcean{from{opacity:0;transform:translateY(14px)}}
+}
+</style>
 </head>
 <body>
 
@@ -1164,5 +1193,50 @@
       }));
     })();
   </script>
+<dialog id="ocean-sheet" aria-labelledby="ocean-title">
+  <div class="inside">
+    <button class="dismiss" aria-label="Fermer" autofocus>×</button>
+    <div>
+      <img class="photo" alt="">
+      <div class="views"></div>
+    </div>
+    <div class="copy">
+      <small>Lampe à poser</small>
+      <h2 id="ocean-title">Océan</h2>
+      <span>69 €</span>
+      <p>Trois courbes turquoise se superposent sur un pied en acier brossé.</p>
+      <p><i></i>Turquoise</p>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const link = document.querySelector('.card-media[href="#ocean"]');
+  const sheet = document.getElementById('ocean-sheet');
+  const photo = sheet.querySelector('.photo'), views = sheet.querySelector('.views');
+  link.setAttribute('aria-haspopup','dialog');
+  const photos = [
+    ['assets/img/ocean-blanc-960.jpg',link.querySelector('img').alt],
+    [link.querySelector('.card-alt').getAttribute('src'),'Détail du relief turquoise de la lampe Océan']
+  ];
+  photos.forEach(([src,alt],i) => {
+    const b = document.createElement('button'), thumb = new Image();
+    thumb.src = src; thumb.alt = ''; b.append(thumb); views.append(b);
+    b.setAttribute('aria-label',i ? 'Voir le détail' : 'Voir la lampe entière');
+    b.onclick = () => {
+      photo.src = src; photo.alt = alt;
+      for (const item of views.children) item.setAttribute('aria-pressed',String(item===b));
+    };
+  });
+  function openSheet(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); views.firstElementChild.click(); sheet.showModal(); sheet.scrollTop = 0;
+  }
+  link.addEventListener('click',openSheet);
+  link.closest('.card').querySelector('.card-info').addEventListener('click',openSheet);
+  sheet.querySelector('.dismiss').onclick = () => sheet.close();
+  sheet.onclick = e => { if (e.target===sheet) sheet.close(); };
+})();
+</script>
 </body>
 </html>
