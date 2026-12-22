@@ -37,7 +37,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet button{cursor:pointer;border:none;background:white;color:inherit;padding:0}
 #ocean-sheet .dismiss{position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
 #ocean-sheet .photo{width:100%;height:min(53dvh,490px);object-fit:contain;display:block}
-#ocean-sheet .stage{position:relative;container-type:inline-size;--rise:min(13.75cqw,5.46dvh,50.5px)}
+#ocean-sheet .stage{position:relative;container-type:inline-size;--rise:min(15cqw,5.9625dvh,55.125px)}
 #ocean-sheet .stage .finish{position:absolute;inset:0;pointer-events:none;display:none}
 #ocean-sheet .stage[data-tone] .finish{display:block;clip-path:inset(calc(50% - var(--rise)) 0 0);filter:url(#ocean-gold)}
 #ocean-sheet .stage[data-tone="Blanc"] .finish{filter:grayscale(1) contrast(.32) brightness(1.58)}
@@ -48,7 +48,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet .bases button[aria-pressed=true]:before{outline:1px solid;outline-offset:3px}
 #ocean-sheet .bases button:focus-visible{outline:2px solid}
 #ocean-sheet .copy .story{font-size:16px;line-height:1.45}
-@media(max-width:680px){#ocean-sheet .copy{display:flex;flex-direction:column}#ocean-sheet .story{order:1}#ocean-sheet .photo{height:32dvh}#ocean-sheet .stage{--rise:min(13.75cqw,3.3dvh)}#ocean-sheet .views img{height:44px;width:36px}}
+@media(max-width:680px){#ocean-sheet .copy{display:flex;flex-direction:column}#ocean-sheet .story{order:1}#ocean-sheet .photo{height:32dvh}#ocean-sheet .stage{--rise:min(15cqw,3.6dvh)}#ocean-sheet .views img{height:44px;width:36px}}
 #ocean-sheet .views{display:flex;justify-content:center;gap:12px;margin-top:14px}
 #ocean-sheet .views img{width:52px;height:64px;object-fit:cover;border-radius:10px;display:block}
 #ocean-sheet [aria-pressed=true]{outline:1px solid;border-radius:10px;outline-offset:3px}
