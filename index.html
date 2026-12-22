@@ -1371,7 +1371,8 @@ html:has(#ocean-sheet[open]){overflow:hidden}
       find('#ocean-title').textContent = name;
       find('.copy small').textContent = hanging ? 'Suspension' : 'Lampe à poser';
       find('.copy > span').textContent = price;
-      find('.story').textContent = stories[id];
+      find('.story').textContent = stories[id] + (id.startsWith('baby-')
+        ? ' Changez de couleur et d’ambiance en un clic grâce à la télécommande incluse.' : '');
       const dot = find('.copy i');
       dot.style.background = card.querySelector('.swatch').style.getPropertyValue('--c');
       dot.parentElement.replaceChildren(dot,card.querySelector('.variant').textContent.split('·').pop().trim().replace(variable ? / et blanc$/ : /$^/,''));
@@ -1389,7 +1390,11 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         const rows = [[id==='meduse'?'Globe':'Abat-jour', shades[id]]];
         if (!hanging) rows.push(['Pied',tone]);
         if (variable) rows.push(['Douille','E14']);
-        if (id.startsWith('baby-')) rows.push(['Éclairage','LED intégrée']);
+        if (id.startsWith('baby-')) {
+          rows.push(['Éclairage','LED multicolore intégrée'], ['Télécommande','Incluse']);
+        } else {
+          rows.push(['Ampoule','Non incluse']);
+        }
         rows.push(['Expédition','Sous 3 jours']);
         for (const [label,value] of rows) {
           const row = document.createElement('div');
