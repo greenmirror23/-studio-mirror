@@ -131,6 +131,24 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 
     <section class="grid grid-4" aria-label="Lampes à poser">
       <article class="card">
+        <a href="#baby-jade" class="card-media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/baby-jade-blanc-600.webp 600w, assets/img/baby-jade-blanc-960.webp 960w" sizes="(min-width: 1100px) 25vw, 50vw">
+            <img src="assets/img/baby-jade-blanc-600.jpg" srcset="assets/img/baby-jade-blanc-600.jpg 600w, assets/img/baby-jade-blanc-960.jpg 960w" sizes="(min-width: 1100px) 25vw, 50vw" alt="Lampe à poser Baby Jade sur fond blanc, abat-jour carré vert jade à trois bourrelets sur un petit pied blanc cannelé" width="960" height="1280">
+          </picture>
+          <img class="card-alt" src="assets/img/baby-jade-situ-600.jpg" alt="" aria-hidden="true" loading="lazy" width="600" height="800">
+          <span class="badge">Nouveau</span>
+        </a>
+        <div class="card-info">
+          <h2>Baby Jade</h2>
+          <span class="variant">Lampe à poser · Vert jade et blanc</span>
+          <span class="price">39 €</span>
+        </div>
+        <div class="swatches" aria-label="Coloris disponible">
+          <span class="swatch is-active" style="--c:linear-gradient(135deg,#f4f1ea 50%,#1fd36b 50%)" title="Vert jade et blanc" role="img" aria-label="Vert jade et blanc"></span>
+        </div>
+      </article>
+      <article class="card">
         <a href="#baby-iris" class="card-media">
           <picture>
             <source type="image/webp" srcset="assets/img/baby-iris-blanc-600.webp 600w, assets/img/baby-iris-blanc-960.webp 960w" sizes="(min-width: 1100px) 25vw, 50vw">
@@ -435,6 +453,47 @@ html:has(#ocean-sheet[open]){overflow:hidden}
     </section>
 
     <div hidden id="long-product-sections" style="display:none">
+    <section class="feature feature-tall" id="baby-jade">
+      <div class="feature-media">
+        <picture>
+          <source type="image/webp" srcset="assets/img/baby-jade-situ-600.webp 600w, assets/img/baby-jade-situ-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/baby-jade-situ-960.jpg" srcset="assets/img/baby-jade-situ-600.jpg 600w, assets/img/baby-jade-situ-960.jpg 960w" sizes="(min-width: 900px) 50vw, 100vw" alt="Baby Jade allumée devant une plante : abat-jour carré vert jade à trois bourrelets sur un petit pied blanc cannelé" loading="lazy" width="960" height="1280">
+        </picture>
+      </div>
+      <div class="feature-text">
+        <p class="eyebrow">Pièce n°19 · Lampe à poser</p>
+        <h2>Baby Jade</h2>
+        <p class="lede">La petite sœur de Jade, un éclat de vert à poser partout.</p>
+        <p>Un abat-jour compact aux angles arrondis, formé de trois bourrelets en maille gaufrée
+          imprimée en 3D. Il repose sur un petit pied blanc cannelé, trapu et stable.</p>
+        <p>Allumée, la maille s'illumine d'un vert intense et diffuse une lumière douce,
+          idéale en veilleuse ou en lampe d'ambiance.</p>
+        <p>Sur une table de chevet, une étagère ou un bureau, elle se glisse partout.</p>
+        <dl class="specs">
+          <div><dt>Type</dt><dd>Lampe à poser compacte</dd></div>
+          <div><dt>Abat-jour</dt><dd>Impression 3D, maille gaufrée vert jade</dd></div>
+          <div><dt>Pied</dt><dd>Blanc, socle cannelé</dd></div>
+          <div><dt>Délai</dt><dd>Imprimée à la commande</dd></div>
+        </dl>
+        <a href="https://buy.stripe.com/9B67sKgYT37sflgdem7g40T" class="btn" target="_blank" rel="noopener" aria-label="Acheter Baby Jade, 39 € (paiement sécurisé Stripe, nouvel onglet)">Acheter · 39 €</a>
+      </div>
+    </section>
+
+    <section class="pair" aria-label="Baby Jade en situation">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="assets/img/baby-jade-face-600.webp 600w, assets/img/baby-jade-face-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/baby-jade-face-600.jpg" srcset="assets/img/baby-jade-face-600.jpg 600w, assets/img/baby-jade-face-960.jpg 960w" sizes="(min-width: 900px) 50vw, 100vw" alt="Baby Jade allumée vue de face, sa lumière verte se reflète sur le mur" loading="lazy" width="960" height="1280">
+        </picture>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="assets/img/baby-jade-detail-600.webp 600w, assets/img/baby-jade-detail-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/baby-jade-detail-600.jpg" srcset="assets/img/baby-jade-detail-600.jpg 600w, assets/img/baby-jade-detail-960.jpg 960w" sizes="(min-width: 900px) 50vw, 100vw" alt="Gros plan sur Baby Jade allumée : la maille verte imprimée en 3D, éclairée de l'intérieur" loading="lazy" width="960" height="1280">
+        </picture>
+      </figure>
+    </section>
+
     <section class="feature feature-tall" id="baby-iris">
       <div class="feature-media">
         <picture>
@@ -1285,11 +1344,12 @@ html:has(#ocean-sheet[open]){overflow:hidden}
     'torsade-rose': 'Un abat-jour rose translucide posé sur une torsade blanche. Ses trois courbes prennent des reflets nacrés à la lumière.',
     aurore: 'Une goutte ambrée suspendue au-dessus de la table. Sa trame tressée laisse passer des éclats de lumière aux reflets dorés.',
     orage: 'Une goutte gris minéral à la texture tressée. La lumière filtre à travers les mailles et dessine des ombres sur les murs.',
+    'baby-jade': 'Le vert de Jade en petit format. Trois vagues aux angles arrondis s’illuminent au-dessus d’un socle blanc cannelé.',
     'baby-iris': 'Trois petites vagues pervenche aux angles arrondis coiffent un socle blanc cannelé. Un format compact pour une table de chevet.',
     'baby-ambre': 'Une petite lampe aux reflets de miel. Les courbes de l’abat-jour ambré contrastent avec les fines rainures du socle blanc.',
     'baby-ocean': 'Océan en petit format. Trois vagues turquoise aux angles arrondis reposent sur un socle blanc cannelé.'
   };
-  const shades = {ocean:'Turquoise',ambre:'Ambre',flamant:'Rose',iris:'Violet',jade:'Vert',meduse:'Vert d’eau',torsade:'Blanc lacté','torsade-verte':'Blanc','torsade-rose':'Rose translucide',aurore:'Ambre',orage:'Gris orage','baby-ocean':'Turquoise','baby-iris':'Violet pervenche','baby-ambre':'Ambre'};
+  const shades = {ocean:'Turquoise',ambre:'Ambre',flamant:'Rose',iris:'Violet',jade:'Vert',meduse:'Vert d’eau',torsade:'Blanc lacté','torsade-verte':'Blanc','torsade-rose':'Rose translucide',aurore:'Ambre',orage:'Gris orage','baby-ocean':'Turquoise','baby-jade':'Vert jade','baby-iris':'Violet pervenche','baby-ambre':'Ambre'};
   const fixed = {meduse:'Corail',torsade:'Rouge torsadé','torsade-verte':'Vert torsadé','torsade-rose':'Blanc torsadé'};
   const choices = new Map();
   for (const link of document.querySelectorAll('.grid .card-media')) {
