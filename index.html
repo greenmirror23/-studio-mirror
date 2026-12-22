@@ -30,7 +30,12 @@
   <link rel="stylesheet" href="assets/style.css?v=20261219c">
 <style>
 html:has(#ocean-sheet[open]){overflow:hidden}
-.card:has([href="#ocean"]) .card-info{cursor:pointer}
+#ocean-sheet [hidden]{display:none!important}
+#ocean-sheet .stage.white-original{--rise:min(12cqw,4.77dvh,44.1px)}
+@media(max-width:680px){#ocean-sheet .stage.white-original{--rise:min(12cqw,2.88dvh)}}
+#ocean-sheet .stage.white-original[data-tone="Argent"] .finish{filter:grayscale(1) brightness(.76) contrast(2)}
+#ocean-sheet .stage.white-original[data-tone="Or"] .finish{filter:grayscale(1) brightness(.76) contrast(2) url(#ocean-gold)}
+.grid .card-info{cursor:pointer}
 #ocean-sheet{padding:0;border:0;margin:auto;background:white;color:#171717;width:min(90vw,940px);max-height:90dvh;border-radius:min(13vw,150px) min(13vw,150px) 20px 20px;box-shadow:0 20px 80px #00191924;overscroll-behavior:contain;overflow:auto}
 #ocean-sheet::backdrop{background:#10222455;backdrop-filter:blur(5px)}
 #ocean-sheet .inside{display:grid;grid-template-columns:55% 45%;align-items:center;padding:56px 5% 32px}
@@ -373,7 +378,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
           <span class="swatch is-active" style="--c:#8e9399" title="Gris orage" role="img" aria-label="Gris orage"></span>
         </div>
       </article>
-      <article class="card">
+      <template data-paused><article class="card">
         <a href="#ruche" class="card-media">
           <picture>
             <source type="image/webp" srcset="assets/img/ruche-600.webp">
@@ -389,8 +394,8 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <div class="swatches" aria-label="Coloris disponible">
           <span class="swatch is-active" style="--c:#c9a882" title="Sable" role="img" aria-label="Sable"></span>
         </div>
-      </article>
-      <article class="card">
+      </article></template>
+      <template data-paused><article class="card">
         <a href="#emeraude" class="card-media">
           <picture>
             <source type="image/webp" srcset="assets/img/emeraude-beton-600.webp 600w, assets/img/emeraude-beton-960.webp 960w" sizes="(min-width: 900px) 33vw, 50vw">
@@ -406,8 +411,8 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <div class="swatches" aria-label="Coloris disponible">
           <span class="swatch is-active" style="--c:#1f7a3d" title="Vert émeraude" role="img" aria-label="Vert émeraude"></span>
         </div>
-      </article>
-      <article class="card">
+      </article></template>
+      <template data-paused><article class="card">
         <a href="#amethyste" class="card-media">
           <picture>
             <source type="image/webp" srcset="assets/img/amethyste-600.webp 600w, assets/img/amethyste-960.webp 960w" sizes="(min-width: 1100px) 25vw, 50vw">
@@ -423,7 +428,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <div class="swatches" aria-label="Coloris disponible">
           <span class="swatch is-active" style="--c:#6a2fc4" title="Violet améthyste" role="img" aria-label="Violet améthyste"></span>
         </div>
-      </article>
+      </article></template>
     </section>
 
     <section class="feature feature-tall" id="baby-iris">
@@ -711,7 +716,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
     </section>
 
 
-    <section class="feature feature-tall" id="ruche">
+    <template data-paused><section class="feature feature-tall" id="ruche">
       <div class="feature-media">
         <picture>
           <source type="image/webp" srcset="assets/img/ruche-detail-600.webp 600w, assets/img/ruche-detail-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
@@ -744,9 +749,9 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <source type="image/webp" srcset="assets/img/ruche-trio-1248.webp">
         <img src="assets/img/ruche-trio-1248.jpg" alt="Trois suspensions Ruche suspendues à différentes hauteurs devant un mur clair" loading="lazy" width="1248" height="832">
       </picture>
-    </section>
+    </section></template>
 
-    <section class="feature feature-reverse" id="emeraude">
+    <template data-paused><section class="feature feature-reverse" id="emeraude">
       <div class="feature-media">
         <picture>
             <source type="image/webp" srcset="assets/img/emeraude-dessous-600.webp 600w, assets/img/emeraude-dessous-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
@@ -787,9 +792,9 @@ html:has(#ocean-sheet[open]){overflow:hidden}
             <img src="assets/img/emeraude-beton-600.jpg" srcset="assets/img/emeraude-beton-600.jpg 600w, assets/img/emeraude-beton-960.jpg 960w" sizes="(min-width: 900px) 50vw, 100vw" alt="Suspension Emeraude éteinte devant un mur en béton" loading="lazy" width="960" height="1280">
           </picture>
       </figure>
-    </section>
+    </section></template>
 
-    <section class="feature feature-tall" id="amethyste">
+    <template data-paused><section class="feature feature-tall" id="amethyste">
       <div class="feature-media">
         <picture>
           <source type="image/webp" srcset="assets/img/amethyste-detail-600.webp 600w, assets/img/amethyste-detail-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw">
@@ -822,7 +827,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <source type="image/webp" srcset="assets/img/amethyste-large-1448.webp">
         <img src="assets/img/amethyste-large-1448.jpg" alt="Suspension Améthyste allumée, la lumière filtre entre les rainures" loading="lazy" width="1448" height="1086">
       </picture>
-    </section>
+    </section></template>
 
     <section class="feature feature-reverse" id="meduse">
       <div class="feature-media">
@@ -1259,47 +1264,100 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 </dialog>
 <script>
 (() => {
-  const link = document.querySelector('.card-media[href="#ocean"]');
   const sheet = document.getElementById('ocean-sheet');
-  const photo = sheet.querySelector('.photo'), views = sheet.querySelector('.views');
-  link.setAttribute('aria-haspopup','dialog');
-  const photos = [
-    ['assets/img/ocean-blanc-960.jpg',link.querySelector('img').alt],
-    [link.querySelector('.card-alt').getAttribute('src'),'Détail du relief turquoise de la lampe Océan']
-  ];
-  const stage = sheet.querySelector('.stage');
-  const bases = sheet.querySelectorAll('.bases button');
-  let tone = 'Argent';
-  bases.forEach(button => button.onclick = () => {
-    tone = button.textContent;
-    sheet.querySelector('[data-base]').textContent = tone;
-    const buy = sheet.querySelector('.order a');
-    const url = new URL(buy.href);
-    url.searchParams.set('client_reference_id', 'ocean_' + tone.toLowerCase());
-    buy.href = url.href;
-    bases.forEach(other => other.setAttribute('aria-pressed',String(other===button)));
-    views.firstElementChild.click();
-    if (matchMedia('(max-width:680px)').matches) sheet.scrollTop = 0;
-  });
-  photos.forEach(([src,alt],i) => {
-    const b = document.createElement('button'), thumb = new Image();
-    thumb.src = src; thumb.alt = ''; b.append(thumb); views.append(b);
-    b.setAttribute('aria-label',i ? 'Voir le détail' : 'Voir la lampe entière');
-    b.onclick = () => {
-      photo.src = src;
-      photo.alt = i ? alt : alt + ', finition du pied ' + tone;
-      if (!i && tone !== 'Argent') stage.dataset.tone = tone;
-      else delete stage.dataset.tone;
-      for (const item of views.children) item.setAttribute('aria-pressed',String(item===b));
-    };
-  });
-  function openSheet(e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); views.firstElementChild.click(); sheet.showModal(); sheet.scrollTop = 0;
+  const find = selector => sheet.querySelector(selector);
+  const stage = find('.stage'), views = find('.views'), photo = find('.photo'), finish = find('.finish');
+  const bases = find('.bases'), buy = find('.order a'), specs = find('dl');
+  const stories = {
+    ocean: find('.story').textContent,
+    ambre: 'Trois courbes ambrées captent la lumière. Une fois la lampe allumée, la maille prend des reflets de miel et réchauffe la pièce.',
+    flamant: 'Du rose au corail, les nuances de Flamant changent avec la lumière. La maille dessine un fin relief sur ses trois courbes.',
+    iris: 'Les trois vagues violettes d’Iris révèlent des nuances de lilas et de pourpre lorsque la lumière traverse la maille.',
+    jade: 'Les courbes de Jade se superposent comme trois galets. La lumière se glisse entre les mailles et fait vibrer le vert.',
+    meduse: 'Un globe vert d’eau translucide repose sur des tentacules corail. Une fois allumé, il diffuse une lumière douce à travers sa surface ondulée.',
+    torsade: 'Un pied rouge s’enroule sous les trois courbes d’un abat-jour blanc lacté. La lumière souligne chaque pli de cette silhouette bicolore.',
+    'torsade-verte': 'Un pied vert vif se noue sous trois vagues blanches. La lumière traverse la maille et dessine le contour de chaque courbe.',
+    'torsade-rose': 'Un abat-jour rose translucide posé sur une torsade blanche. Ses trois courbes prennent des reflets nacrés à la lumière.',
+    aurore: 'Une goutte ambrée suspendue au-dessus de la table. Sa trame tressée laisse passer des éclats de lumière aux reflets dorés.',
+    orage: 'Une goutte gris minéral à la texture tressée. La lumière filtre à travers les mailles et dessine des ombres sur les murs.',
+    'baby-iris': 'Trois petites vagues pervenche aux angles arrondis coiffent un socle blanc cannelé. Un format compact pour une table de chevet.',
+    'baby-ambre': 'Une petite lampe aux reflets de miel. Les courbes de l’abat-jour ambré contrastent avec les fines rainures du socle blanc.',
+    'baby-ocean': 'Océan en petit format. Trois vagues turquoise aux angles arrondis reposent sur un socle blanc cannelé.'
+  };
+  const shades = {ocean:'Turquoise',ambre:'Ambre',flamant:'Rose',iris:'Violet',jade:'Vert',meduse:'Vert d’eau',torsade:'Blanc lacté','torsade-verte':'Blanc','torsade-rose':'Rose translucide',aurore:'Ambre',orage:'Gris orage','baby-ocean':'Turquoise','baby-iris':'Violet pervenche','baby-ambre':'Ambre'};
+  const fixed = {meduse:'Corail',torsade:'Rouge torsadé','torsade-verte':'Vert torsadé','torsade-rose':'Blanc torsadé'};
+  const choices = new Map();
+  for (const link of document.querySelectorAll('.grid .card-media')) {
+    const id = link.hash.slice(1), card = link.closest('.card'), feature = document.getElementById(id);
+    const payment = feature?.querySelector('a[href^="https://buy.stripe.com/"]');
+    if (!payment || !stories[id]) continue;
+    const name = card.querySelector('h2').textContent, price = card.querySelector('.price').textContent;
+    const original = link.querySelector('img'), alt = link.querySelector('.card-alt');
+    const main = original.srcset.split(',').pop().trim().split(' ')[0] || original.src;
+    const white = ['flamant','iris','jade'].includes(id);
+    const variable = white || id==='ocean' || id==='ambre';
+    const hanging = id==='aurore' || id==='orage';
+    const initial = variable ? (white ? 'Blanc' : 'Argent') : (fixed[id] || 'Blanc');
+    link.setAttribute('aria-haspopup','dialog');
+    function openSheet(e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      let tone = choices.get(id) || initial;
+      find('#ocean-title').textContent = name;
+      find('.copy small').textContent = hanging ? 'Suspension' : 'Lampe à poser';
+      find('.copy > span').textContent = price;
+      find('.story').textContent = stories[id];
+      const dot = find('.copy i');
+      dot.style.background = card.querySelector('.swatch').style.getPropertyValue('--c');
+      dot.parentElement.replaceChildren(dot,card.querySelector('.variant').textContent.split('·').pop().trim().replace(variable ? / et blanc$/ : /$^/,''));
+      if (white) dot.style.background = {flamant:'#f2a19a',iris:'#b04fe0',jade:'#2fd45a'}[id];
+      bases.hidden = bases.previousElementSibling.hidden = !variable;
+      stage.classList.toggle('white-original',white);
+      finish.src = main;
+      buy.textContent = 'Acheter — ' + price;
+      buy.setAttribute('aria-label','Acheter ' + name + ' — ' + price + ' sur Stripe (nouvel onglet)');
+      function refresh() {
+        const url = new URL(payment.href);
+        if (variable) url.searchParams.set('client_reference_id',id+'_'+tone.toLowerCase());
+        buy.href = url.href;
+        specs.replaceChildren();
+        const rows = [[id==='meduse'?'Globe':'Abat-jour', shades[id]]];
+        if (!hanging) rows.push(['Pied',tone]);
+        if (variable) rows.push(['Douille','E14']);
+        if (id.startsWith('baby-')) rows.push(['Éclairage','LED intégrée']);
+        rows.push(['Expédition','Sous 3 jours']);
+        for (const [label,value] of rows) {
+          const row = document.createElement('div');
+          for (const [tag,text] of [['dt',label],['dd',value]]) {
+            const el = document.createElement(tag); el.textContent = text; row.append(el);
+          }
+          specs.append(row);
+        }
+        for (const b of bases.children) b.setAttribute('aria-pressed',String(b.textContent===tone));
+      }
+      views.replaceChildren();
+      [main,alt?.src].filter(Boolean).forEach((src,i) => {
+        const b = document.createElement('button'), thumb = new Image();
+        thumb.src = src; thumb.alt = ''; b.append(thumb); views.append(b);
+        b.setAttribute('aria-label',i?'Voir la seconde photo':'Voir la lampe entière');
+        b.onclick = () => {
+          photo.src = src;
+          photo.alt = i ? name + ' — seconde vue' : name + ', ' + shades[id] + (hanging?'':', pied '+tone);
+          if (!i && variable && tone!==initial) stage.dataset.tone = tone;
+          else delete stage.dataset.tone;
+          for (const item of views.children) item.setAttribute('aria-pressed',String(item===b));
+        };
+      });
+      for (const button of bases.children) button.onclick = () => {
+        tone = button.textContent; choices.set(id,tone); refresh(); views.firstElementChild.click();
+        if (matchMedia('(max-width:680px)').matches) sheet.scrollTop = 0;
+      };
+      refresh(); views.firstElementChild.click(); sheet.showModal(); sheet.scrollTop = 0;
+    }
+    link.addEventListener('click',openSheet);
+    card.querySelector('.card-info').addEventListener('click',openSheet);
   }
-  link.addEventListener('click',openSheet);
-  link.closest('.card').querySelector('.card-info').addEventListener('click',openSheet);
-  sheet.querySelector('.dismiss').onclick = () => sheet.close();
+  find('.dismiss').onclick = () => sheet.close();
   sheet.onclick = e => { if (e.target===sheet) sheet.close(); };
 })();
 </script>
