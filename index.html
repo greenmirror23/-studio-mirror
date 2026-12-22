@@ -62,7 +62,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet .bases button:focus-visible{outline:2px solid}
 #ocean-sheet .copy .story{font-size:16px;line-height:1.45}
 @media(max-width:680px){#ocean-sheet .copy{display:flex;flex-direction:column}#ocean-sheet .story{order:1}#ocean-sheet .photo{height:32dvh}#ocean-sheet .stage{--rise:min(15cqw,3.6dvh)}#ocean-sheet .views img{height:44px;width:36px}}
-#ocean-sheet .views{display:flex;justify-content:center;gap:12px;margin-top:14px}
+#ocean-sheet .views{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
 #ocean-sheet .views img{width:52px;height:64px;object-fit:cover;border-radius:10px;display:block}
 #ocean-sheet [aria-pressed=true]{outline:1px solid;border-radius:10px;outline-offset:3px}
 #ocean-sheet .copy{padding:28px 8%;font:300 18px/1.5 Jost,sans-serif}
@@ -431,6 +431,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
       </article></template>
     </section>
 
+    <div hidden id="long-product-sections" style="display:none">
     <section class="feature feature-tall" id="baby-iris">
       <div class="feature-media">
         <picture>
@@ -1132,6 +1133,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
       </figure>
     </section>
 
+    </div>
     <section class="atelier" id="atelier">
       <p class="eyebrow">L'atelier</p>
       <h2>La lumière, couche par couche.</h2>
@@ -1336,13 +1338,31 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         for (const b of bases.children) b.setAttribute('aria-pressed',String(b.textContent===tone));
       }
       views.replaceChildren();
-      [main,alt?.src].filter(Boolean).forEach((src,i) => {
+      const gallery = new Map();
+      function addPhoto(url, description) {
+        if (!url) return;
+        const src = new URL(url,document.baseURI).href;
+        const key = src.replace(/-(\d+)\.(jpe?g|webp)$/i,'');
+        const prev = gallery.get(key);
+        const size = Number(src.match(/-(\d+)\./)?.[1] || 0);
+        gallery.set(key, {src: prev && prev.size >= size ? prev.src : src,
+          size: Math.max(prev?.size || 0,size), description: description || prev?.description});
+      }
+      addPhoto(main, original.alt);
+      addPhoto(alt?.src, alt?.alt);
+      const pair = feature.nextElementSibling;
+      const groups = pair?.matches('.pair,.wide,.duo') ? [feature,pair] : [feature];
+      for (const group of groups) for (const img of group.querySelectorAll('img')) {
+        const largest = img.srcset.split(',').pop().trim().split(' ')[0];
+        addPhoto(largest || img.src, img.alt);
+      }
+      Array.from(gallery.values()).forEach(({src,description},i) => {
         const b = document.createElement('button'), thumb = new Image();
         thumb.src = src; thumb.alt = ''; b.append(thumb); views.append(b);
-        b.setAttribute('aria-label',i?'Voir la seconde photo':'Voir la lampe entière');
+        b.setAttribute('aria-label',i?'Voir la photo '+(i+1)+' sur '+gallery.size:'Voir la lampe entière');
         b.onclick = () => {
           photo.src = src;
-          photo.alt = i ? name + ' — seconde vue' : name + ', ' + shades[id] + (hanging?'':', pied '+tone);
+          photo.alt = i ? (description || name + ' — vue ' + (i+1)) : name + ', ' + shades[id] + (hanging?'':', pied '+tone);
           if (!i && variable && tone!==initial) stage.dataset.tone = tone;
           else delete stage.dataset.tone;
           for (const item of views.children) item.setAttribute('aria-pressed',String(item===b));
