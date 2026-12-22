@@ -37,6 +37,18 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 #ocean-sheet button{cursor:pointer;border:none;background:white;color:inherit;padding:0}
 #ocean-sheet .dismiss{position:absolute;right:9%;top:32px;font:300 31px/1 Jost,sans-serif;width:44px;height:44px;border-radius:50%;z-index:1}
 #ocean-sheet .photo{width:100%;height:min(53dvh,490px);object-fit:contain;display:block}
+#ocean-sheet .stage{position:relative;container-type:inline-size;--rise:min(13.75cqw,5.46dvh,50.5px)}
+#ocean-sheet .stage .finish{position:absolute;inset:0;pointer-events:none;display:none}
+#ocean-sheet .stage[data-tone] .finish{display:block;clip-path:inset(calc(50% - var(--rise)) 0 0);filter:url(#ocean-gold)}
+#ocean-sheet .stage[data-tone="Blanc"] .finish{filter:grayscale(1) contrast(.32) brightness(1.58)}
+#ocean-sheet .bases{display:flex;gap:12px;margin:12px 0 0}
+#ocean-sheet .bases button{font:400 14px Jost,sans-serif;display:grid;justify-items:center;gap:6px;min-width:52px;padding:4px}
+#ocean-sheet .bases button:before{content:'';width:30px;height:30px;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px #0002}
+#ocean-sheet .bases button[aria-pressed=true]{outline:none}
+#ocean-sheet .bases button[aria-pressed=true]:before{outline:1px solid;outline-offset:3px}
+#ocean-sheet .bases button:focus-visible{outline:2px solid}
+#ocean-sheet .copy .story{font-size:16px;line-height:1.45}
+@media(max-width:680px){#ocean-sheet .copy{display:flex;flex-direction:column}#ocean-sheet .story{order:1}#ocean-sheet .photo{height:32dvh}#ocean-sheet .stage{--rise:min(13.75cqw,3.3dvh)}#ocean-sheet .views img{height:44px;width:36px}}
 #ocean-sheet .views{display:flex;justify-content:center;gap:12px;margin-top:14px}
 #ocean-sheet .views img{width:52px;height:64px;object-fit:cover;border-radius:10px;display:block}
 #ocean-sheet [aria-pressed=true]{outline:1px solid;border-radius:10px;outline-offset:3px}
@@ -160,7 +172,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
         <a href="#ocean" class="card-media">
           <picture>
             <source type="image/webp" srcset="assets/img/ocean-blanc-600.webp 600w, assets/img/ocean-blanc-960.webp 960w" sizes="(min-width: 900px) 33vw, 50vw">
-            <img src="assets/img/ocean-blanc-600.jpg" srcset="assets/img/ocean-blanc-600.jpg 600w, assets/img/ocean-blanc-960.jpg 960w" sizes="(min-width: 900px) 33vw, 50vw" alt="Lampe à poser Océan sur fond blanc, abat-jour turquoise à trois bourrelets sur pied en acier brossé" width="960" height="1280">
+            <img src="assets/img/ocean-blanc-600.jpg" srcset="assets/img/ocean-blanc-600.jpg 600w, assets/img/ocean-blanc-960.jpg 960w" sizes="(min-width: 900px) 33vw, 50vw" alt="Lampe à poser Océan, abat-jour turquoise à trois courbes" width="960" height="1280">
           </picture>
           <img class="card-alt" src="assets/img/ocean-detail-600.jpg" alt="" aria-hidden="true" loading="lazy" width="600" height="800">
         </a>
@@ -1197,15 +1209,34 @@ html:has(#ocean-sheet[open]){overflow:hidden}
   <div class="inside">
     <button class="dismiss" aria-label="Fermer" autofocus>×</button>
     <div>
-      <img class="photo" alt="">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="ocean-gold" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 .23 .4 .56 .69 .8 .9 .97 1 1 1"/>
+            <feFuncG type="table" tableValues="0 .15 .28 .4 .51 .61 .71 .8 .88 .95 1"/>
+            <feFuncB type="table" tableValues="0 .055 .10 .16 .23 .31 .39 .48 .61 .81 1"/>
+          </feComponentTransfer>
+        </filter>
+      </svg>
+      <div class="stage">
+        <img class="photo" alt="">
+        <img class="photo finish" src="assets/img/ocean-blanc-960.jpg" alt="" aria-hidden="true">
+      </div>
       <div class="views"></div>
     </div>
     <div class="copy">
       <small>Lampe à poser</small>
       <h2 id="ocean-title">Océan</h2>
       <span>69 €</span>
-      <p>Trois courbes turquoise se superposent sur un pied en acier brossé.</p>
+      <p class="story">Trois vagues turquoise dessinent la silhouette d’Océan. Le soir, la lumière traverse les fines mailles de l’abat-jour imprimé en 3D et souligne chaque courbe.</p>
       <p><i></i>Turquoise</p>
+      <small>Finition du pied</small>
+      <div class="bases" role="group" aria-label="Finition du pied">
+        <button aria-pressed="true" style="--tone:linear-gradient(120deg,#888,#f7f7f7,#969696)">Argent</button>
+        <button aria-pressed="false" style="--tone:linear-gradient(120deg,#a47629,#ffe4a3,#ba8a39)">Or</button>
+        <button aria-pressed="false" style="--tone:linear-gradient(120deg,#eee,#fff,#f3f3f3)">Blanc</button>
+      </div>
     </div>
   </div>
 </dialog>
@@ -1219,12 +1250,24 @@ html:has(#ocean-sheet[open]){overflow:hidden}
     ['assets/img/ocean-blanc-960.jpg',link.querySelector('img').alt],
     [link.querySelector('.card-alt').getAttribute('src'),'Détail du relief turquoise de la lampe Océan']
   ];
+  const stage = sheet.querySelector('.stage');
+  const bases = sheet.querySelectorAll('.bases button');
+  let tone = 'Argent';
+  bases.forEach(button => button.onclick = () => {
+    tone = button.textContent;
+    bases.forEach(other => other.setAttribute('aria-pressed',String(other===button)));
+    views.firstElementChild.click();
+    if (matchMedia('(max-width:680px)').matches) sheet.scrollTop = 0;
+  });
   photos.forEach(([src,alt],i) => {
     const b = document.createElement('button'), thumb = new Image();
     thumb.src = src; thumb.alt = ''; b.append(thumb); views.append(b);
     b.setAttribute('aria-label',i ? 'Voir le détail' : 'Voir la lampe entière');
     b.onclick = () => {
-      photo.src = src; photo.alt = alt;
+      photo.src = src;
+      photo.alt = i ? alt : alt + ', finition du pied ' + tone;
+      if (!i && tone !== 'Argent') stage.dataset.tone = tone;
+      else delete stage.dataset.tone;
       for (const item of views.children) item.setAttribute('aria-pressed',String(item===b));
     };
   });
