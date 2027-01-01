@@ -26,10 +26,10 @@ style.textContent=`
 :is(#sm-invite,#sm-letter) .sm-info{font-size:12px;line-height:1.4;opacity:.82}
 :is(#sm-invite,#sm-letter) [role=status]{font-size:15px;line-height:1.4}
 #sm-invite .sm-skip{border:none;background:none;text-decoration:underline;text-underline-offset:3px;display:block;margin:10px auto 0;color:inherit;cursor:pointer;padding:7px}
-@media(max-width:620px){#sm-invite .sm-grid{display:block}#sm-invite img{height:clamp(90px,22dvh,185px);object-position:50% 44%}#sm-invite .sm-copy{padding:18px 22px}#sm-invite h2{margin:8px 0}#sm-invite p{margin-bottom:12px}}
+@media(max-width:620px){#sm-invite .sm-grid{display:block}#sm-invite img{height:min(66vw,36dvh);object-position:50% 80%}#sm-invite .sm-copy{padding:18px 22px}#sm-invite h2{margin:8px 0}#sm-invite p{margin-bottom:12px}}
 `
 document.head.append(style)
-dialog.innerHTML=`<div class="sm-grid"><img loading="lazy" src="/assets/img/ambre-situ-600.webp" alt="La lampe Ambre allumée"><div class="sm-copy"><button type="button" class="sm-close" aria-label="Fermer">×</button><small>Studio Mirror</small><h2 id="sm-title">10 % sur votre première commande</h2><p>Entrez dans l’atelier. Découvrez nos nouvelles lampes et nos prochains coloris en avant-première.</p><div class="sm-slot"></div><button class="sm-skip" type="button">Plus tard</button></div></div>`
+dialog.innerHTML=`<div class="sm-grid"><img loading="lazy" src="/collection-originale.jpeg" alt="Quatre lampes Studio Mirror allumées, orange, violette, turquoise et rouge"><div class="sm-copy"><button type="button" class="sm-close" aria-label="Fermer">×</button><small>Studio Mirror</small><h2 id="sm-title">10 % sur votre première commande</h2><p>Entrez dans l’atelier. Découvrez nos nouvelles lampes et nos prochains coloris en avant-première.</p><div class="sm-slot"></div><button class="sm-skip" type="button">Plus tard</button></div></div>`
 dialog.setAttribute('aria-labelledby','sm-title')
 document.body.append(dialog)
 const slot=dialog.querySelector('.sm-slot')
@@ -56,19 +56,14 @@ function mount(parent){
  }
 }
 const token=location.hash.match(/^#lettre=([\w.-]+)$/)?.[1]
-if(token){
- const photo=dialog.querySelector('img')
- photo.src='/collection-originale.jpeg'
- photo.alt='Quatre lampes Studio Mirror allumées, orange, violette, turquoise et rouge'
- style.textContent+=`
+style.textContent+=`
  #sm-invite img{display:block;object-position:50% 80%}
- @media(max-width:620px){#sm-invite img{height:min(66vw,36dvh)}}
+ @media(max-width:620px){#sm-invite:has(form) img{height:min(53vw,24dvh);object-position:50% 78%}}
  @media(min-width:621px){
  #sm-invite .sm-grid{position:relative}
  #sm-invite .sm-copy{grid-column:2}
  #sm-invite img{position:absolute;inset:0 auto 0 0;width:42%;object-position:50% 97%}
  }`
-}
 if(token)history.replaceState(null,'',location.pathname+location.search)
 async function init(){
  if(!preview&&!(await (await fetch(api,{cache:'no-store'})).json()).ready)throw Error()
