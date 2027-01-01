@@ -56,6 +56,19 @@ function mount(parent){
  }
 }
 const token=location.hash.match(/^#lettre=([\w.-]+)$/)?.[1]
+if(token){
+ const photo=dialog.querySelector('img')
+ photo.src='/collection-originale.jpeg'
+ photo.alt='Quatre lampes Studio Mirror allumées, orange, violette, turquoise et rouge'
+ style.textContent+=`
+ #sm-invite img{display:block;object-position:50% 80%}
+ @media(max-width:620px){#sm-invite img{height:min(66vw,36dvh)}}
+ @media(min-width:621px){
+ #sm-invite .sm-grid{position:relative}
+ #sm-invite .sm-copy{grid-column:2}
+ #sm-invite img{position:absolute;inset:0 auto 0 0;width:42%;object-position:50% 97%}
+ }`
+}
 if(token)history.replaceState(null,'',location.pathname+location.search)
 async function init(){
  if(!preview&&!(await (await fetch(api,{cache:'no-store'})).json()).ready)throw Error()
