@@ -22,7 +22,7 @@ async function call(url,options,missing=false){
  return r.json()
 }
 const resend=(path,data,key)=>call('https://api.resend.com/'+path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json',...(key?{'Idempotency-Key':key}:{})},body:data?JSON.stringify(data):undefined},!data)
-const stripe=(path,data,key)=>call('https://api.stripe.com/v1/'+path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+env.SM_STRIPE_KEY,'Stripe-Version':'2026-12-16.endive','Content-Type':'application/x-www-form-urlencoded',...(key?{'Idempotency-Key':key}:{})},body:data?new URLSearchParams(data):undefined})
+
 const mail=(email,subject,content,key)=>resend('emails',{from:'Studio Mirror <'+env.SM_FROM+'>',to:[email],subject,html:'<div style="background:#fffaf4;color:#29221d;max-width:520px;padding:32px;font:16px/1.6 Arial,sans-serif"><b style="letter-spacing:3px">STUDIO MIRROR</b>'+content+'<p style="font-size:12px">Studio Mirror · <a href="'+site+'">studiomirror.fr</a> · Contact : greenmirror23@gmail.com</p></div>'},key)
 const limits=new Map()
 function tooOften(ip){
@@ -35,7 +35,7 @@ function tooOften(ip){
 }
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
- const ready=!!(env.SM_LIVE==='yes'&&env.SM_FROM&&env.RESEND_API_KEY&&env.SM_SEGMENT&&env.SM_STRIPE_KEY&&env.SM_COUPON&&env.SM_SECRET?.length>=32)
+ const ready=!!(env.SM_LIVE==='yes'&&env.SM_FROM&&env.RESEND_API_KEY&&env.SM_SEGMENT&&env.SM_PROMO_READY==='2k27'&&env.SM_SECRET?.length>=32)
  if(req.method==='GET')return res.status(200).json({ready})
  const fail=n=>res.status(n).json({ok:false})
  if(req.method!=='POST')return fail(405)
@@ -54,11 +54,7 @@ module.exports=async(req,res)=>{
  }
  let email
  try{if(typeof token!=='string'||token.length>600)throw Error();email=open(token)}catch{return fail(400)}
- const id=hash('offer/'+email),code='SM'+id.slice(0,14).toUpperCase()
- let promo=(await stripe('promotion_codes?code='+code+'&limit=1')).data[0]
- if(!promo)promo=await stripe('promotion_codes',{'promotion[type]':'coupon','promotion[coupon]':env.SM_COUPON,code,max_redemptions:'1','restrictions[first_time_transaction]':'true','metadata[source]':'studio-newsletter'},'sm-'+id)
- if(promo.promotion?.coupon!==env.SM_COUPON||promo.max_redemptions!==1)throw Error()
- if(!promo.active&&!promo.times_redeemed)throw Error()
+ const id=hash('offer/'+email),code='2k27'
  const contact=await resend('contacts/'+encodeURIComponent(email))
  if(contact?.unsubscribed)return fail(409)
  if(!contact)await resend('contacts',{email,segments:[{id:env.SM_SEGMENT}]})
@@ -67,8 +63,7 @@ module.exports=async(req,res)=>{
  if(segments.has_more&&!segments.data.some(x=>x.id===env.SM_SEGMENT))return fail(409)
  if(!segments.data.some(x=>x.id===env.SM_SEGMENT))await resend('contacts/'+contact.id+'/segments/'+env.SM_SEGMENT,{})
  }
- if(promo.times_redeemed)return res.status(200).json({used:true})
- await mail(email,'Bienvenue chez Studio Mirror · Vos 10 %','<h1>Bienvenue dans l’atelier</h1><p>Voici votre code personnel de 10 % sur votre première commande de lampes Studio Mirror.</p><p style="font-size:21px;letter-spacing:2px"><b>'+code+'</b></p><p>À saisir une seule fois dans « Ajouter un code promotionnel » au paiement.</p><a href="'+site+'">Découvrir la collection</a><p>Pour vous désinscrire, <a href="mailto:greenmirror23@gmail.com?subject=Desinscription%20Studio%20Mirror">écrivez-nous</a> ou utilisez le lien dans chaque newsletter.</p>','welcome-'+id+'-'+hour)
+ await mail(email,'Bienvenue chez Studio Mirror · Vos 10 %','<h1>Bienvenue dans l’atelier</h1><p>Voici votre code de bienvenue de 10 % sur votre première commande de lampes Studio Mirror.</p><p style="font-size:21px;letter-spacing:2px"><b>'+code+'</b></p><p>À saisir dans « Ajouter un code promotionnel » au paiement.</p><a href="'+site+'">Découvrir la collection</a><p>Pour vous désinscrire, <a href="mailto:greenmirror23@gmail.com?subject=Desinscription%20Studio%20Mirror">écrivez-nous</a> ou utilisez le lien dans chaque newsletter.</p>','welcome-2k27-'+id+'-'+hour)
  return res.status(200).json({ok:true})
  }catch{return fail(502)}
 }
