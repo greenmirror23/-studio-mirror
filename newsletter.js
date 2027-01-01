@@ -42,7 +42,7 @@ async function post(data){
  return r.json()
 }
 function mount(parent){
- parent.innerHTML=`<form><input type="email" required autocomplete="email" name="email" maxlength="254" aria-label="Adresse e-mail" placeholder="Votre adresse e-mail"><label><input type="checkbox" required name="consent">Je souhaite recevoir les nouveautés et les offres de Studio Mirror par e-mail.</label><button>Recevoir mes 10 %</button><span class="sm-info">Confirmez votre inscription par e-mail pour recevoir votre code à usage unique. Désinscription à tout moment depuis chaque lettre.</span><details class="sm-info"><summary>Vos données</summary>Studio Mirror utilise votre adresse avec votre accord pour envoyer la lettre via Resend. Pour modifier ou supprimer vos données, écrivez à greenmirror23@gmail.com.</details></form><div role="status"></div>`
+ parent.innerHTML=`<form><input type="email" required autocomplete="email" name="email" maxlength="254" aria-label="Adresse e-mail" placeholder="Votre adresse e-mail"><label><input type="checkbox" required name="consent">Je souhaite recevoir les nouveautés et les offres de Studio Mirror par e-mail.</label><button>Recevoir mes 10 %</button><span class="sm-info">Confirmez votre inscription par e-mail pour recevoir votre code de bienvenue. Désinscription à tout moment depuis chaque lettre.</span><details class="sm-info"><summary>Vos données</summary>Studio Mirror utilise votre adresse avec votre accord pour envoyer la lettre via Resend. Pour modifier ou supprimer vos données, écrivez à greenmirror23@gmail.com.</details></form><div role="status"></div>`
  const form=parent.querySelector('form'),status=parent.lastElementChild,btn=form.querySelector('button')
  form.onsubmit=async e=>{
  e.preventDefault()
@@ -67,7 +67,7 @@ async function init(){
  dialog.showModal()
  slot.firstChild.onclick=async()=>{
  const button=slot.firstChild;button.disabled=true;slot.lastChild.textContent='Confirmation en cours…'
- try{const result=await post({token});remember(Date.now()+365*86400000);dialog.querySelector('h2').textContent='Bienvenue !';dialog.querySelector('p').textContent=result.used?'Votre code a déjà été utilisé.':'Votre code a été envoyé par e-mail. Saisissez-le au paiement pour profiter de vos 10 %.';slot.replaceChildren();dialog.querySelector('.sm-skip').textContent='Découvrir les lampes'}
+ try{await post({token});remember(Date.now()+365*86400000);dialog.querySelector('h2').textContent='Bienvenue !';dialog.querySelector('p').textContent='Votre code a été envoyé par e-mail. Saisissez-le au paiement pour profiter de vos 10 %.';slot.replaceChildren();dialog.querySelector('.sm-skip').textContent='Découvrir les lampes'}
  catch(err){button.disabled=false;slot.lastChild.textContent=err.message==='400'?'Ce lien a expiré. Réinscrivez-vous en bas de page.':'Confirmation impossible. Réessayez ou contactez-nous.'}
  };return
  }
