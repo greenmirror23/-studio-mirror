@@ -87,7 +87,21 @@ html:has(#ocean-sheet[open]){overflow:hidden}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-.grid .card-media{border-radius:16% 16% 12px 12px / 12% 12% 12px 12px;overflow:hidden;isolation:isolate}
+.grid .card-media{
+  border-radius:24% 24% 14px 14px / 18% 18% 14px 14px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(48,38,26,.09);
+}
+.grid .card-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:1px solid rgba(61,48,30,.24);
+  pointer-events:none;
+}
 </style>
 </head>
 <body>
