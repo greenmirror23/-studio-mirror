@@ -1213,11 +1213,7 @@ html:has(#ocean-sheet[open]){overflow:hidden}
     <div class="newsletter">
       <h2>Lettre d'information</h2>
       <p>Nouvelles pièces et prototypes, en avant-première.</p>
-      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Merci';">
-        <label for="email" class="sr-only">Adresse e-mail</label>
-        <input id="email" type="email" placeholder="Adresse e-mail" required>
-        <button type="submit">S'inscrire</button>
-      </form>
+      <div id="sm-letter"></div>
     </div>
     <div class="footer-cols">
       <div><h3>Aide</h3><a href="#">Questions fréquentes</a><a href="#">Livraison et retours</a><a href="#">Contact</a></div>
@@ -1451,5 +1447,6 @@ html:has(#ocean-sheet[open]){overflow:hidden}
   sheet.onclick = e => { if (e.target===sheet) sheet.close(); };
 })();
 </script>
+<script defer src="/newsletter.js"></script>
 </body>
 </html>
